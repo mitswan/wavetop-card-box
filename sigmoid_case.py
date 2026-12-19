@@ -31,6 +31,10 @@ class Spec:
     magnet_thickness: float = 2
     magnet_diameter_extra: float = 0.25
     magnet_depth_extra: float = 0.15
+    spine_text: str = ''  # empty leaves the long spine blank
+    spine_text_size: float = 10.0
+    spine_text_depth: float = 0.60
+    spine_font: str = 'DejaVu Sans'
 
     @property
     def cavity(self):
@@ -163,7 +167,31 @@ def build_half(p=Spec()):
         bore = cq.Solid.makeCylinder(p.radius,p.pocket_depth+0.05,
                                      cq.Vector(x+0.05,0,z),cq.Vector(-1,0,0))
         half = half.cut(bore)
+    if p.spine_text.strip():
+        half = half.cut(spine_engraving(p,low))
     return half.clean()
+
+
+def spine_engraving(p,low):
+    """Cut into the long, flat narrow face without reaching the sleeve recess."""
+    text = p.spine_text.strip()
+    if '\n' in text or '\r' in text or p.spine_text_size <= 0:
+        raise ValueError('Spine label must be one line with a positive size')
+    if not 0 < p.spine_text_depth <= p.end_wall-1:
+        raise ValueError('Spine label must leave at least 1 mm of wall behind it')
+    w,d,_ = p.cavity
+    z_min = p.bevel+2
+    z_max = p.height-low-p.sleeve_height-p.head_gap-2
+    # Local horizontal text advances along the case height, read bottom-to-top.
+    outside = -w/2-p.end_wall
+    plane = cq.Plane(origin=(outside-0.05,0,(z_min+z_max)/2),xDir=(0,0,1),normal=(-1,0,0))
+    cutter = cq.Workplane(plane).text(text,p.spine_text_size,-p.spine_text_depth-0.05,
+                    combine=False,font=p.spine_font,kind='bold').val()
+    bb = cutter.BoundingBox()
+    y_limit = d/2+p.side_wall-p.corner_radius-1
+    if bb.zmin < z_min or bb.zmax > z_max or max(abs(bb.ymin),abs(bb.ymax)) > y_limit:
+        raise ValueError('Spine label does not fit; shorten the text or reduce spine_text_size')
+    return cutter
 
 
 def export(dest: Path,p=Spec()):
@@ -183,5 +211,9 @@ if __name__ == '__main__':
     import argparse
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--out',type=Path,default=Path(__file__).resolve().parent/'exports')
-    export(parser.parse_args().out)
+    parser.add_argument('--out',type=Path)
+    parser.add_argument('--spine-text',default='',help='Optional single-line deboss on the long spine')
+    args = parser.parse_args()
+    if args.spine_text.strip() and args.out is None:
+        parser.error('--spine-text requires --out to keep the default export blank')
+    export(args.out or Path(__file__).resolve().parent/'exports',Spec(spine_text=args.spine_text))

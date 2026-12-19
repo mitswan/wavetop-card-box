@@ -10,6 +10,8 @@ A magnetic card case with a wave-shaped seam. The lid and base are the same part
 
 The included STL is sized for an **88 × 63 × 34 mm stack**. The cavity is **90 × 65 × 36 mm**, which leaves 1 mm on each face. If you use sleeves, measure the whole sleeved stack. For a different size, use the [editable CadQuery model](sigmoid_case.py) and follow the [resizing instructions](DESIGN_NOTES.md#resizing-and-exporting).
 
+The included STL and renders have a blank spine. If you want a recessed label, the [optional spine label](DESIGN_NOTES.md#optional-spine-label) is built into the model.
+
 ## What to print
 
 - **Two copies** of [`universal-half.stl`](exports/universal-half.stl), with the closed ends on the build plate.

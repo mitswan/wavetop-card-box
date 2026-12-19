@@ -14,6 +14,22 @@ def common(a,b):
 
 
 class CaseTest(unittest.TestCase):
+    def test_spine_label_is_an_optional_blind_recess(self):
+        p = m.Spec()
+        plain = m.build_half(p)
+        for text in ('TEXT', 'CARDS'):
+            labeled = m.build_half(replace(p,spine_text=text))
+            self.assertTrue(labeled.isValid())
+            self.assertEqual(len(labeled.Solids()),1)
+            removed = plain.cut(labeled)
+            self.assertGreater(removed.Volume(),1)
+            box = removed.BoundingBox()
+            self.assertAlmostEqual(box.xmin,-p.cavity[0]/2-p.end_wall,places=5)
+            self.assertAlmostEqual(box.xlen,0.6,places=5)
+            self.assertAlmostEqual(common(labeled,m.flip(labeled,p)),0,places=5)
+        with self.assertRaisesRegex(ValueError,'Spine label'):
+            m.build_half(replace(p,spine_text='A label that is much too long to fit'))
+
     def test_card_clearance_is_independent_of_case_joint_clearance(self):
         p = m.Spec()
         self.assertEqual((p.card_height,p.card_width,p.stack_depth),(88,63,34))

@@ -22,6 +22,16 @@ The export command writes `universal-half.stl`, `magnet-fit-gauge.stl` and `asse
 python -c 'from pathlib import Path; from sigmoid_case import Spec, export; export(Path("exports-custom"), Spec(card_height=96, card_width=69, stack_depth=40, card_clearance_per_face=1.0))'
 ```
 
+## Optional spine label
+
+The long, flat side of each printed half can take a single line of debossed text. The default is blank. To export a labeled copy into a separate folder:
+
+```sh
+python sigmoid_case.py --spine-text TEXT --out exports-labeled
+```
+
+The default depth is **0.60 mm**. Adjust `spine_text_size`, `spine_text_depth` or `spine_font` in `Spec` if needed. The font comes from the local system, so the exact outlines can vary. The script rejects text that extends outside the flat area reserved for it. Print two labeled halves for the label on both spines, or one labeled half and one blank half for just one labeled spine.
+
 ## Default geometry
 
 | Feature | Dimension |
@@ -42,4 +52,4 @@ Both halves are instances of the same solid, rotated end-for-end. The seam is po
 
 ## Verification
 
-The seven automated tests cover the independent card and joint clearances, pocket alignment, continuity of the sleeve transition, and interference at sampled positions along the opening path. They also check the STL meshes for watertightness and the exported STEP for two valid, identical-volume solids. Print fit, assembly feel and holding force still need physical testing.
+The automated tests cover independent card and joint clearances, pocket alignment, the sleeve transition, interference at sampled opening positions, and the optional spine cut. They also check the STL meshes for watertightness and the exported STEP for two valid, identical-volume solids. Physical print fit and holding force still need testing.
