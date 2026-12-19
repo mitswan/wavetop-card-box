@@ -1,8 +1,10 @@
-# Wavetop Card Box
+# Parametric Wavetop Card Box
 
 A magnetic card case with a wave-shaped seam. The lid and base are the same part: print two copies and flip one end-for-end. Inside, a sleeve wraps around the cards and slides into the other half to keep the box from shifting sideways.
 
-![Wavetop Card Box CAD render: closed, holding cards, and showing the sleeve](preview.png)
+![Wavetop Card Box closed, rendered in purple and teal](pictures/01-cover.jpg)
+
+[Open with cards](pictures/02-open-with-cards.jpg) · [Wraparound sleeve and magnet pockets](pictures/03-wraparound-sleeve.jpg)
 
 ## Will my cards fit?
 
@@ -14,7 +16,7 @@ The included STL is sized for an **88 × 63 × 34 mm stack**. The cavity is **90
 - **One** [`magnet-fit-gauge.stl`](exports/magnet-fit-gauge.stl). Print this first to check that your magnets sit just below the pocket opening.
 - You’ll also need **four Ø10 × 2 mm disc magnets** and an adhesive suitable for your filament and magnets.
 
-Check your slicer preview at the roof of the horizontal magnet pockets. Keep fuzzy skin off the sleeve, recesses, pockets and card cavity. The image is a CAD render; physical print fit hasn’t been tested yet.
+Check your slicer preview at the roof of the horizontal magnet pockets. Keep fuzzy skin off the sleeve, recesses, pockets and card cavity. The images are CAD renders; physical print fit hasn’t been tested yet.
 
 ## Assembly
 

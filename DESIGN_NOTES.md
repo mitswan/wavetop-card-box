@@ -1,6 +1,6 @@
 # Design notes
 
-This is the V5 geometry, renamed Wavetop Card Box. It was built as a standalone CadQuery model. The reference Fusion archive and artwork are not included.
+This is the V5 geometry, published as Parametric Wavetop Card Box. It was built as a standalone CadQuery model. The reference Fusion archive and artwork are not included.
 
 ## Resizing and exporting
 
